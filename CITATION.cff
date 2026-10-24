@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Nếu dùng mã này, vui lòng trích dẫn bài báo đi kèm."
+title: "Chuỗi dự báo mực nước – bản đồ ngập – dân số phơi nhiễm quanh trạm Tân Châu"
+version: "1.0-paper"
+license: MIT
+authors:
+  # TODO: điền đủ 6 tác giả (họ, tên, ORCID) theo phiếu Thong_tin_nhom_dien.xlsx
+  - family-names: "TODO"
+    given-names: "TODO"
+repository-code: "TODO: địa chỉ GitHub"

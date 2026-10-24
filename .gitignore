@@ -1,0 +1,32 @@
+# ---- Python / hệ điều hành
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+
+# ---- Dữ liệu KHÔNG được phân phối lại (giấy phép phi thương mại của MRC)
+# Mọi bảng có cột H_TanChau đều chứa dữ liệu MRC. Xem data/README.md.
+data/raw/mrc_portal/
+data/intermediate/mrc/
+data/merged/
+data/final/
+data/processed/
+data/targets/
+
+# ---- Sản phẩm dẫn xuất từ dữ liệu MRC: mô hình đã huấn luyện và dự báo có cột thực đo
+models/**/*.pkl
+results/**/du_bao_test_*.csv
+results/figures/
+
+# ---- File sinh lại được, bộ nhớ đệm
+data/**/*_rebuilt.csv
+data/**/*_rebuilt.csv.gz
+src/data_collection/gldas/cache/
+earth_engine_exports/
+
+# ---- Tài liệu nội bộ và bản cũ (chỉ giữ trên máy)
+archive/
+docs/*.docx
