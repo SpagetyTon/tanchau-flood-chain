@@ -1,39 +1,41 @@
-# Dữ liệu
+# Data
 
-Giai đoạn chung: 01/01/2015 – 31/12/2024 (3.653 ngày). Ngày thủy văn 07:00–07:00 giờ Việt Nam.
+> Bản tiếng Việt: [README.vi.md](README.vi.md)
 
-| Thư mục | Nội dung | Có trên kho công khai |
+Common period: 1 January 2015 – 31 December 2024 (3,653 days). Hydrological day 07:00–07:00 Vietnam time (00:00–24:00 UTC).
+
+| Folder | Content | In the public repository |
 |---|---|---|
-| `raw/earth_engine/` | IMERG V07 + ERA5-Land theo ngày (19 cột) | Có |
-| `raw/mrc_portal/` | Mực nước Tân Châu tải thủ công từ MRC Data Portal (trạm VN_019803) | **Không** – giấy phép MRC |
-| `intermediate/earth_engine/yearly_reconstructed/` | Tách theo năm từ bảng raw (xem README trong thư mục) | Có |
-| `intermediate/gldas/` | 21 biến GLDAS-2.1, trung bình ngày theo lưu vực thượng nguồn | Có |
-| `intermediate/glofas/` | Lưu lượng tái phân tích GloFAS tại 6 trạm thượng nguồn | Có |
-| `intermediate/mrc/` | `TanChau_daily.csv`: mực nước trung bình ngày | **Không** |
-| `merged/` | Bảng 28 biến (GLDAS + GloFAS + mực nước) | **Không** (có cột `H_TanChau`) |
-| `final/` | Bảng 35 cột – đầu vào của `src/preprocessing/preprocess_features.py` | **Không** |
-| `processed/` | `train_final.csv`, `valid_final.csv`, `test_final.csv` (sinh ra ở bước 1) | **Không** |
-| `targets/` | Nhãn M1–M4 (sinh ra ở bước 2) | **Không** |
-| `support/manifest/` | Danh sách URL GLDAS dùng để tải | Có |
-| `support/spatial/` | Lưu vực thượng nguồn Tân Châu, HydroBASINS cấp 8 (GeoJSON) | Có |
-| `descriptions/` | Mô tả biến (19 cột raw, 28 biến, 34 biến mô hình), từ điển đặc trưng | Có |
+| `raw/earth_engine/` | Daily IMERG V07 + ERA5-Land (19 columns) | Yes |
+| `raw/mrc_portal/` | Tan Chau water level downloaded manually from the MRC Data Portal (station VN_019803) | **No** – MRC licence |
+| `intermediate/earth_engine/yearly_reconstructed/` | Yearly files split from the raw table (see the README in that folder) | Yes |
+| `intermediate/gldas/` | 21 GLDAS-2.1 variables, daily means over the upstream basin | Yes |
+| `intermediate/glofas/` | GloFAS reanalysis discharge at six upstream stations | Yes |
+| `intermediate/mrc/` | `TanChau_daily.csv`: daily mean water level | **No** |
+| `merged/` | 28-variable table (GLDAS + GloFAS + water level) | **No** (contains `H_TanChau`) |
+| `final/` | 35-column table – input to `src/preprocessing/preprocess_features.py` | **No** |
+| `processed/` | `train_final.csv`, `valid_final.csv`, `test_final.csv` (created in step 1) | **No** |
+| `targets/` | M1–M4 targets (created in step 2) | **No** |
+| `support/manifest/` | List of GLDAS URLs used for download | Yes |
+| `support/spatial/` | Tan Chau upstream basin, HydroBASINS level 8 (GeoJSON) | Yes |
+| `descriptions/` | Variable descriptions (19 raw columns, 28 variables, 34 model variables) and feature dictionary (Vietnamese) | Yes |
 
-## Dựng lại phần dữ liệu MRC
+## Rebuilding the MRC-dependent files
 
-1. Tải chuỗi mực nước trạm Tân Châu (VN_019803) từ https://portal.mrcmekong.org, đồng ý điều khoản sử dụng của MRC.
-2. Tính trung bình ngày thủy văn 07:00–07:00 và lưu `intermediate/mrc/TanChau_daily.csv` (cột `date`, `H_TanChau`).
-3. Chạy `src/data_collection/merge_and_validation/merge_final_28vars.py` rồi `merge_extended_35cols.py`, đổi tên tệp `*_rebuilt.csv` thành tên chuẩn (hoặc dùng `src/data_collection/gldas/merge_final.py` cho bảng 28 biến).
+1. Download the Tan Chau water-level series (station VN_019803) from https://portal.mrcmekong.org and accept the MRC terms of use.
+2. Compute daily means over the 07:00–07:00 hydrological day and save them as `intermediate/mrc/TanChau_daily.csv` (columns `date`, `H_TanChau`).
+3. Run `src/data_collection/merge_and_validation/merge_final_28vars.py`, then `merge_extended_35cols.py`, and rename the `*_rebuilt.csv` outputs to the standard names (or use `src/data_collection/gldas/merge_final.py` for the 28-variable table).
 
-## Còn thiếu
+## Not yet included
 
-- Mã tải GloFAS 6 trạm và mã xử lý mực nước MRC thành trung bình ngày chưa có trong kho; hiện chỉ có kết quả trung gian.
-- Mã Earth Engine là bản phục dựng, không khẳng định trùng từng byte với notebook gốc.
+- The scripts that download the six GloFAS stations and turn the MRC series into daily means; only their intermediate outputs are provided.
+- The Earth Engine code is a reconstruction and is not claimed to be byte-identical to the original notebook.
 
-## Nguồn
+## Sources
 
-- GloFAS-ERA5 v4 (Harrigan et al. 2020), Copernicus EMS – CC BY 4.0
-- GLDAS Noah 2.1 3 giờ (Beaudoing & Rodell 2020), NASA GES DISC – cần tài khoản Earthdata
+- GloFAS-ERA5 v4 (Harrigan et al. 2020), Copernicus Emergency Management Service – CC BY 4.0
+- GLDAS Noah 2.1 3-hourly (Beaudoing & Rodell 2020), NASA GES DISC – requires an Earthdata account
 - GPM IMERG Final V07 (Huffman et al. 2023), NASA GES DISC
-- ERA5-Land (Muñoz-Sabater et al. 2021), Copernicus C3S
+- ERA5-Land (Muñoz-Sabater et al. 2021), Copernicus Climate Change Service
 - HydroBASINS (Lehner & Grill 2013)
-- MRC Data Portal – giấy phép phi thương mại, không phân phối lại
+- MRC Data Portal – non-commercial licence, no redistribution

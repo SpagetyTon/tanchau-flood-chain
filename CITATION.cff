@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Nếu dùng mã này, vui lòng trích dẫn bài báo đi kèm."
-title: "Chuỗi dự báo mực nước – bản đồ ngập – dân số phơi nhiễm quanh trạm Tân Châu"
+message: "If you use this code, please cite the accompanying paper."
+title: "Tan Chau forecast – flood map – population exposure chain"
 version: "1.0-paper"
 license: MIT
 authors:
-  # TODO: điền đủ 6 tác giả (họ, tên, ORCID) theo phiếu Thong_tin_nhom_dien.xlsx
+  # TODO: add all six authors (family name, given names, ORCID)
   - family-names: "TODO"
     given-names: "TODO"
-repository-code: "TODO: địa chỉ GitHub"
+repository-code: "https://github.com/SpagetyTon/tanchau-flood-chain"
