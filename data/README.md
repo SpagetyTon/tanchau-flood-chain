@@ -18,13 +18,30 @@ Common period: 1 January 2015 – 31 December 2024 (3,653 days). Hydrological da
 | `targets/` | M1–M4 targets (created in step 2) | **No** |
 | `support/manifest/` | List of GLDAS URLs used for download | Yes |
 | `support/spatial/` | Tan Chau upstream basin, HydroBASINS level 8 (GeoJSON) | Yes |
-| `descriptions/` | Variable descriptions (19 raw columns, 28 variables, 34 model variables) and feature dictionary (Vietnamese) | Yes |
+| `descriptions/` | Variable descriptions (19 raw columns, 28 variables, 34 model variables) and feature dictionary (`feature_dictionary.xlsx`; Vietnamese original `tu_dien_dac_trung.xlsx`) | Yes |
 
 ## Rebuilding the MRC-dependent files
 
-1. Download the Tan Chau water-level series (station VN_019803) from https://portal.mrcmekong.org and accept the MRC terms of use.
-2. Compute daily means over the 07:00–07:00 hydrological day and save them as `intermediate/mrc/TanChau_daily.csv` (columns `date`, `H_TanChau`).
-3. Run `src/data_collection/merge_and_validation/merge_final_28vars.py`, then `merge_extended_35cols.py`, and rename the `*_rebuilt.csv` outputs to the standard names (or use `src/data_collection/gldas/merge_final.py` for the 28-variable table).
+The Tan Chau water-level series is MRC data and is not redistributed (see the licence note below). To rebuild everything
+that depends on it:
+
+1. **Request the data.** Download the Tan Chau stage series (station VN_019803, manual water level, 2015–2024) from
+   https://portal.mrcmekong.org, or request it from mrcdata@mrcmekong.org, and accept the MRC Non-commercial Data Use
+   Licence. The licence is personal to the person who obtains the data.
+2. **Daily means.** Compute daily means over the 07:00–07:00 hydrological day and save them as
+   `intermediate/mrc/TanChau_daily.csv` (columns `date`, `H_TanChau`).
+3. **Merge.** Run `src/data_collection/merge_and_validation/merge_final_28vars.py`, then `merge_extended_35cols.py`, and
+   rename the `*_rebuilt.csv` outputs to the standard names (or use `src/data_collection/gldas/merge_final.py` for the
+   28-variable table). This gives `final/Mekong_TanChau_2015_2024_extended_35cols.csv`.
+4. **Features and splits.** `python src/preprocessing/preprocess_features.py` writes `processed/{train,valid,test}_final.csv`.
+5. **Targets.** `python src/training/make_targets.py` writes `targets/M1_targets.csv` … `M4_targets.csv`.
+6. **Models (optional).** `python src/training/train_m1.py` … `train_m4.py` and `summarize.py` retrain the models and
+   rewrite `models/` and `results/`; `python src/training/kiem_tra_model_da_luu.py` checks saved models without retraining.
+
+Steps 4 and 5 were re-run from the final table in the pinned environment (`requirements.txt`, Python 3.12) and reproduce
+the files used for the paper to within 1e-13. File checksums of the original data package are in
+`docs/data_provenance/CHECKSUMS_SHA256.txt`; the check results are in `docs/data_provenance/reproducibility_check.csv`.
+Without the MRC series, the analysis in `src/analysis` still runs from `data/derived/` and `data/mrc_derived/`.
 
 ## Not yet included
 

@@ -1,4 +1,4 @@
-# ---- Python / hệ điều hành
+# ---- Python / operating system
 __pycache__/
 *.py[cod]
 .venv/
@@ -7,8 +7,8 @@ venv/
 .DS_Store
 .ipynb_checkpoints/
 
-# ---- Dữ liệu KHÔNG được phân phối lại (giấy phép phi thương mại của MRC)
-# Mọi bảng có cột H_TanChau đều chứa dữ liệu MRC. Xem data/README.md.
+# ---- Data that may NOT be redistributed (MRC non-commercial licence)
+# Every table with an H_TanChau column contains MRC data. See data/README.md.
 data/raw/mrc_portal/
 data/intermediate/mrc/
 data/merged/
@@ -16,17 +16,28 @@ data/final/
 data/processed/
 data/targets/
 
-# ---- Sản phẩm dẫn xuất từ dữ liệu MRC: mô hình đã huấn luyện và dự báo có cột thực đo
+# ---- Products derived from MRC data: trained models and predictions that include observed values
 models/**/*.pkl
 results/**/du_bao_test_*.csv
 results/figures/
 
-# ---- File sinh lại được, bộ nhớ đệm
+# ---- Regenerable files and caches
 data/**/*_rebuilt.csv
 data/**/*_rebuilt.csv.gz
 src/data_collection/gldas/cache/
 earth_engine_exports/
 
-# ---- Tài liệu nội bộ và bản cũ (chỉ giữ trên máy)
+# ---- Internal documents and old versions (kept locally only)
 archive/
 docs/*.docx
+
+# ---- Stray nested repository created by mistake
+TanChau/
+
+
+# credentials for data downloads (never commit)
+.secrets/
+
+# hindcast package archive and MRC-derived daily stages (licence: not redistributed)
+backtest_tanchau_2000_2001_2011_2025.zip
+results/backtest/predictions_*.csv

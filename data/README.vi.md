@@ -22,9 +22,22 @@ Giai đoạn chung: 01/01/2015 – 31/12/2024 (3.653 ngày). Ngày thủy văn 0
 
 ## Dựng lại phần dữ liệu MRC
 
-1. Tải chuỗi mực nước trạm Tân Châu (VN_019803) từ https://portal.mrcmekong.org, đồng ý điều khoản sử dụng của MRC.
-2. Tính trung bình ngày thủy văn 07:00–07:00 và lưu `intermediate/mrc/TanChau_daily.csv` (cột `date`, `H_TanChau`).
-3. Chạy `src/data_collection/merge_and_validation/merge_final_28vars.py` rồi `merge_extended_35cols.py`, đổi tên tệp `*_rebuilt.csv` thành tên chuẩn (hoặc dùng `src/data_collection/gldas/merge_final.py` cho bảng 28 biến).
+Chuỗi mực nước Tân Châu là dữ liệu của MRC và không được phân phối lại (xem ghi chú giấy phép). Để dựng lại mọi thứ phụ thuộc vào nó:
+
+1. **Xin dữ liệu.** Tải chuỗi mực nước Tân Châu (trạm VN_019803, mực nước đo thủ công, 2015–2024) từ https://portal.mrcmekong.org
+   hoặc xin qua mrcdata@mrcmekong.org, và chấp nhận Giấy phép sử dụng dữ liệu phi thương mại của MRC. Giấy phép gắn với cá nhân nhận dữ liệu.
+2. **Trung bình ngày.** Tính trung bình theo ngày thủy văn 07:00–07:00, lưu thành `intermediate/mrc/TanChau_daily.csv` (cột `date`, `H_TanChau`).
+3. **Ghép bảng.** Chạy `src/data_collection/merge_and_validation/merge_final_28vars.py`, rồi `merge_extended_35cols.py`, và đổi tên các tệp
+   `*_rebuilt.csv` về tên chuẩn (hoặc dùng `src/data_collection/gldas/merge_final.py` cho bảng 28 biến). Kết quả là
+   `final/Mekong_TanChau_2015_2024_extended_35cols.csv`.
+4. **Đặc trưng và chia tập.** `python src/preprocessing/preprocess_features.py` tạo `processed/{train,valid,test}_final.csv`.
+5. **Nhãn.** `python src/training/make_targets.py` tạo `targets/M1_targets.csv` … `M4_targets.csv`.
+6. **Mô hình (tùy chọn).** `train_m1.py` … `train_m4.py` và `summarize.py` huấn luyện lại và ghi đè `models/`, `results/`;
+   `kiem_tra_model_da_luu.py` kiểm tra mô hình đã lưu mà không huấn luyện lại.
+
+Bước 4 và 5 đã được chạy lại từ bảng cuối trong môi trường cố định phiên bản (`requirements.txt`, Python 3.12) và cho lại các tệp dùng trong bài
+với sai khác không quá 1e-13. Checksum của gói dữ liệu gốc nằm trong `docs/data_provenance/CHECKSUMS_SHA256.txt`; kết quả kiểm tra nằm trong
+`docs/data_provenance/reproducibility_check.csv`. Không có chuỗi MRC, phần phân tích trong `src/analysis` vẫn chạy được từ `data/derived/` và `data/mrc_derived/`.
 
 ## Còn thiếu
 

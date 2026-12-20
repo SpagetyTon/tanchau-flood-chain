@@ -1,7 +1,7 @@
-# Môi trường huấn luyện và tái lập mô hình (src/preprocessing, src/training)
-# Python 3.12. Mô hình trong models/ được lưu bằng scikit-learn 1.9 và pandas 3.x:
-# pandas 2.x không tải được imputer.pkl.
-# Đã kiểm tra tải lại mô hình và dự báo khớp với results/ bằng đúng các phiên bản dưới đây.
+# Environment for training and reproducing the models (src/preprocessing, src/training)
+# Python 3.12. The models in models/ were saved with scikit-learn 1.9 and pandas 3.x;
+# pandas 2.x cannot load imputer.pkl.
+# Reloading the models and reproducing results/ was verified with exactly these versions.
 numpy==2.5.4
 pandas==3.1.0
 scipy==1.18.1
@@ -12,7 +12,15 @@ joblib==1.6.0
 pyyaml
 matplotlib
 
-# Thu thập dữ liệu có requirements riêng trong từng thư mục:
+# Data collection has its own requirements in each folder:
 #   src/data_collection/gldas/requirements.txt
 #   src/data_collection/earth_engine/requirements_gee.txt
 #   src/data_collection/merge_and_validation/requirements.txt
+
+# Notebooks (notebooks/, src/analysis)
+jupyter
+tifffile
+imagecodecs   # only for downloading the GHS-POP tile (population_sources.fetch_ghs_crop)
+rasterio      # only to re-download Sentinel-1 scenes (analysis.sar_validation.fetch_scenes)
+# src/analysis/feature_ablation.py uses the scikit-learn, lightgbm and catboost pinned above. It was also run with
+# scikit-learn 1.7.2 / lightgbm 4.7.0 / catboost 1.2.10 / pandas 2.3.3 / Python 3.10 and gave the same Blend RMSEs.
